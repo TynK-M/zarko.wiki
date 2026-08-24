@@ -19,9 +19,11 @@ See \[[Dialect]\] for the complete API.
 
 Zarko provides several common presets:
 
-- \[[Built-in Dialects#Excel|Excel]\]
-- \[[Built-in Dialects#TSV|TSV]\]
-- \[[Built-in Dialects#Semicolon|Semicolon-separated]\]
+- \[[Built‐in Dialects#Excel]\]
+- \[[Built‐in Dialects#TSV]\]
+- \[[Built‐in Dialects#Semicolon]\]
+
+The full list can be found in \[[Built‐in Dialects]\].
 
 For formats that don't match these presets, you can create a custom
 \[[Dialect]\].
