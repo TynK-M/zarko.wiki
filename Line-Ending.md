@@ -113,4 +113,4 @@ line ending to be recognized.
 
 - \[[CSV Dialects]\]
 - \[[Dialect]\]
-- \[[Built-in Dialects]\]
+- \[[Built‐in Dialects]\]
