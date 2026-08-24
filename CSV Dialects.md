@@ -13,18 +13,18 @@ A dialect defines:
 - Quote character
 - Line ending
 
-See [[Dialect]] for the complete API.
+See \[[Dialect]\] for the complete API.
 
 ## Built-in dialects
 
 Zarko provides several common presets:
 
-- [[Built-in Dialects#Excel|Excel]]
-- [[Built-in Dialects#TSV|TSV]]
-- [[Built-in Dialects#Semicolon|Semicolon-separated]]
+- \[[Built-in Dialects#Excel|Excel]\]
+- \[[Built-in Dialects#TSV|TSV]\]
+- \[[Built-in Dialects#Semicolon|Semicolon-separated]\]
 
 For formats that don't match these presets, you can create a custom
-[[Dialect]].
+\[[Dialect]\].
 
 ## Line endings
 
@@ -34,4 +34,5 @@ Zarko supports:
 - CR (`\r`)
 - CRLF (`\r\n`)
 
-See [[Line Ending]] for details.
+See \[[Line Ending]\] for details.
+

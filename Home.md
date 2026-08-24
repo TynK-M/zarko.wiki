@@ -15,3 +15,4 @@ It provides a small, configurable parser for CSV data, with support for:
 ## License
 
 Zarko is released under the MIT License.
+
