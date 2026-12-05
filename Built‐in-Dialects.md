@@ -1,7 +1,6 @@
 # Built-in Dialects
 
-Zarko provides several predefined CSV dialects for common formats. These
-presets can be used directly instead of constructing a `Dialect` manually.
+Zarko provides predefined CSV dialects for common file formats. These presets can be used directly instead of constructing a `Dialect` manually.
 
 The presets are defined in `dialects.zig`.
 
@@ -11,10 +10,10 @@ The presets are defined in `dialects.zig`.
 const dialect = Dialects.excel;
 ```
 
-The Excel dialect uses:
+The Excel dialect uses the following configuration:
 
 | Option | Value |
-| ----------- | ------- |
+| --- | --- |
 | Separator | `,` |
 | Quote | `"` |
 | Line ending | `.crlf` |
@@ -33,7 +32,7 @@ Use this preset for CSV files following the common Excel convention.
 
 ## TSV
 
-TSV (Tab-Separated Values) uses a tab character between fields.
+TSV stands for Tab-Separated Values. Fields are separated by tab characters.
 
 ```zig
 const dialect = Dialects.tsv;
@@ -42,7 +41,7 @@ const dialect = Dialects.tsv;
 Configuration:
 
 | Option | Value |
-| ----------- | ----- |
+| --- | --- |
 | Separator | `\t` |
 | Quote | `"` |
 | Line ending | `.lf` |
@@ -68,7 +67,7 @@ const dialect = Dialects.semicolon;
 Configuration:
 
 | Option | Value |
-| ----------- | ----- |
+| --- | --- |
 | Separator | `;` |
 | Quote | `"` |
 | Line ending | `.lf` |
@@ -86,15 +85,15 @@ const dialect = Dialect{
 ## Summary
 
 | Preset | Separator | Quote | Line ending |
-| ----------- | --------- | ----- | ----------- |
+| --- | --- | --- | --- |
 | `excel` | `,` | `"` | `.crlf` |
 | `tsv` | `\t` | `"` | `.lf` |
 | `semicolon` | `;` | `"` | `.lf` |
 
-If none of these formats matches your input, create a custom \[[Dialect]\].
+If none of these presets matches your input format, create a custom [[Dialect]].
 
 ## Related
 
-- \[[CSV Dialects]\]
-- \[[Dialect]\]
-- \[[Line Ending]\]
+- [[CSV Dialects]]
+- [[Dialect]]
+- [[Line Ending]]
