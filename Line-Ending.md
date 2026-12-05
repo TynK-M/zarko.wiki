@@ -2,7 +2,7 @@
 
 `LineEnding` defines the line-ending convention used by a CSV dialect.
 
-Zarko supports the three common line-ending formats:
+Zarko supports three common line-ending formats:
 
 - LF (`\n`)
 - CR (`\r`)
@@ -10,8 +10,7 @@ Zarko supports the three common line-ending formats:
 
 ## Definition
 
-`LineEnding` is used by \[[Dialect]\] to determine how the parser recognizes
-the end of a CSV record.
+`LineEnding` is used by [[Dialect]] to determine how the parser recognizes the end of a CSV record.
 
 ```zig
 pub const LineEnding = enum {
@@ -23,16 +22,15 @@ pub const LineEnding = enum {
 
 ## LF
 
-LF uses a single line-feed character:
+LF (Line Feed) uses a single line-feed character:
 
 ```text
 \n
 ```
 
-This is the standard line-ending convention on Unix-like systems, including
-Linux and macOS.
+It is commonly used on Unix-like systems, including Linux and macOS.
 
-In a `Dialect`:
+To configure a dialect to use LF:
 
 ```zig
 const dialect = Dialect{
@@ -40,17 +38,17 @@ const dialect = Dialect{
 };
 ```
 
-This is also the default value for `Dialect`.
+LF is also the default line-ending value for `Dialect`.
 
 ## CR
 
-CR uses a single carriage-return character:
+CR (Carriage Return) uses a single carriage-return character:
 
 ```text
 \r
 ```
 
-In a `Dialect`:
+To configure a dialect to use CR:
 
 ```zig
 const dialect = Dialect{
@@ -60,14 +58,17 @@ const dialect = Dialect{
 
 ## CRLF
 
-CRLF uses two characters:
+CRLF (Carriage Return + Line Feed) consists of two characters:
 
 ```text
 \r\n
 ```
 
-This is commonly used by Windows applications and is the line-ending
-convention used by the built-in \[[Built-in Dialects#Excel|Excel]\] dialect.
+It is commonly used by Windows applications.
+
+The built-in [[Built‐in Dialects#Excel]] dialect uses CRLF.
+
+To configure a dialect to use CRLF:
 
 ```zig
 const dialect = Dialect{
@@ -77,40 +78,38 @@ const dialect = Dialect{
 
 ## Comparison
 
-| Variant | Bytes | Common usage |
-| ------- | ------ | ------------------ |
+| Variant | Sequence | Common usage |
+| --- | --- | --- |
 | `.lf` | `\n` | Unix, Linux, macOS |
 | `.cr` | `\r` | Legacy systems |
-| `.crlf` | `\r\n` | Windows, Excel |
+| `.crlf` | `\r\n` | Windows |
 
-## How `Dialect` uses it
+## How Dialect uses it
 
-`Dialect.isLineEnding()` checks the input according to the configured
-`LineEnding`.
+`Dialect.isLineEnding()` checks whether the configured line-ending sequence starts at a specified position in the input.
 
-For `.lf`, it checks for `\n`:
+For LF, it checks for `\n`:
 
 ```zig
 .line_ending = .lf
 ```
 
-For `.cr`, it checks for `\r`:
+For CR, it checks for `\r`:
 
 ```zig
 .line_ending = .cr
 ```
 
-For `.crlf`, it checks for both `\r` and `\n`:
+For CRLF, it checks for both `\r` and `\n`:
 
 ```zig
 .line_ending = .crlf
 ```
 
-For `.crlf`, both bytes must be present at the specified position for the
-line ending to be recognized.
+Both bytes must be present for a CRLF sequence to be recognized.
 
 ## Related
 
-- \[[CSV Dialects]\]
-- \[[Dialect]\]
-- \[[Built‐in Dialects]\]
+- [[CSV Dialects]]
+- [[Dialect]]
+- [[Built‐in Dialects]]
